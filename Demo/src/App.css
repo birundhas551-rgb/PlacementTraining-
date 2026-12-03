@@ -1,0 +1,127 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+    margin: 0;
+    padding: 30px;
+}
+
+.student-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.student-box {
+    width: 250px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.student-box:nth-child(1) {
+    background-color: #e0f2fe;
+}
+
+.student-box:nth-child(2) {
+    background-color: #fce7f3;
+}
+
+.student-box:nth-child(3) {
+    background-color: #dcfce7;
+}
+
+.student-box h2 {
+    color: #1e40af;
+    font-size: 22px;
+}
+
+.student-box p {
+    color: #475569;
+    font-size: 16px;
+}
+
+.course-card {
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 18px;
+}
+
+.course-card h2 {
+    font-size: 19px;
+    color: #334155;
+}
+
+.course-card p {
+    font-size: 14px;
+}
+.counter {
+    background: #e0f2fe;
+    color: #075985;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.counter button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+.cricket {
+    background: linear-gradient(135deg, #dbeafe, #ede9fe);
+    text-align: center;
+    padding: 35px;
+    margin: 50px auto;
+    max-width: 450px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.cricket h1 {
+    color: #6d28d9;
+}
+
+.cricket h2 {
+    color: #15803d;
+    font-size: 40px;
+    margin: 25px;
+}
+.cricket h1 {
+    display: block;
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+.cricket button {
+    margin: 10px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background-color: #7c3aed;
+    color: white;
+    font-size: 16px;
+}
+
+.cricket button:hover {
+    background-color: #4f46e5;
+}
+z  
+.cricket button:last-child {
+    background-color: #e11d48;
+}
+
+.cricket button:last-child:hover {
+    background-color: #be123c;
+}

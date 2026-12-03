@@ -1,0 +1,43 @@
+﻿
+body {
+  background: #080808 !important;
+  color: white !important;
+}
+
+.navbar {
+  background: #191919 !important;
+  min-height: 80px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: gold;
+}
+
+.hero {
+  min-height: 500px;
+  padding: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero h1 {
+  font-size: 65px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: gold;
+  color: black;
+  padding: 15px 25px;
+  border-radius: 8px;
+}
