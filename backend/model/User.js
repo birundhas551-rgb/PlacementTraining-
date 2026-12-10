@@ -1,51 +1,3 @@
-// import mongoose from "mongoose";
-// const userSchema = new mongoose.Schema({
-//     name:{
-//         type:String,
-//         required:true,
-//         trim:true,
-//         minlength:3,
-//         maxlength:50
-//     },
-//     email:{
-//         type:String,
-//         required:true,
-//         unique:true,
-//         trim:true,
-//         lowercase:true,
-//         maxlength:100
-//     },
-//     phone:{
-//         type:String,
-//         required:true,
-//         trim:true
-//     },
-//     age:{
-//         type:Number,
-//         required:true,
-//         min:18,
-//         max:100
-//     },
-//     isValidUser:{
-//         type:Boolean,
-//         default:true
-//     },
-//     role:{
-//         type:String,
-//         enum:["User", "Admin"],
-//         default:"User"
-//     }
-
-// }, {
-//     timestamps: true    
-// });
-// const User=mongoose.model("User", userSchema)
-// export default User;
-
-
-
-
-
 
 import mongoose from "mongoose";
 
@@ -68,15 +20,21 @@ const userSchema = new mongoose.Schema({
         maxlength: 100
     },
 
-    phone: {
+    // Authentication password
+    password: {
         type: String,
         required: true,
+        minlength: 6
+    },
+
+    // Optional fields for registration
+    phone: {
+        type: String,
         trim: true
     },
 
     age: {
         type: Number,
-        required: true,
         min: 18,
         max: 100
     },

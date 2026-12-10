@@ -315,4 +315,67 @@ function showMyMessage(){
 
 // API (Application Programming Interface):
 // An API is a set of rules and protocols that allows two different software applications to communicate and exchange data with each other.
-/
+//Types of API methods
+// Method	Purpose	Example
+// GET	Retrieve data	Get users
+// POST	Create data	Register user
+// PUT	Update data	Update profile
+// DELETE	Delete data	Delete user
+
+
+// package.json	package-lock.json
+// Stores project details.	Stores exact installed package versions.
+// Defines dependencies.	Records resolved dependencies.
+// Usually edited manually.	Automatically generated or updated by npm.
+// package.json = What packages are needed.
+// package-lock.json = Exactly which package versions are installed.
+//Middleware--->
+// Middleware is a function that runs between the user's request and the server's response. It checks or processes the request before it reaches the main application.
+// Example: When a user logs in, middleware checks whether the user is authorized to access a page.
+//6. Difference between useState and useEffect
+// useState	useEffect
+// Manages component data	Handles side effects
+// Updates state	Runs side-effect code
+// Causes re-render when updated	Runs after rendering based on dependencies
+// Example: Counter	Example: API fetching
+//JWT (JSON Web Token)
+// JWT stands for JSON Web Token.
+// JWT is used in web applications to provide authentication and authorization.
+//Dictionary (dict): Stores data in key-value pairs, mainly used in Python.
+// Object: Stores related data as key-value pairs, commonly used in JavaScript.
+//key valuw pairs--Key-value pair means storing data using a key (name) and its corresponding value (information).
+// .env file is used to store secret information and configuration settings of a project, such as API keys, passwords, database URLs and tokens.
+//software testing types====>
+//1)unit testing-testing a small,isolated unit of code independently.(password validation)
+//2)integration testing-verifies whether multiplcomponents works together correctly.(/multiplr componentd working together/registration APi and data abse)
+//3)End to end testing-verifies a complete application flow from th user's perspective.(complete uer workflow/login to task creation)
+//jest -->javascript framework used for testing
+//funtion and its use case::
+//test()->defines a single test case with a  description and the code to check.
+//describe()->groups related test cases together under one name.
+//expect()-->checks a value against the expected result using matcher such as toBe().
+// //beforeAll()-->runs setup acode once befire all tests in its scope,such as closing th database connection.
+//afterAll()->runs cleanup code once after all tests in its scope,such as closing the data base connection.
+//beforeEach()-->runs befire every test,such as resting test dat so each tet starts fresh.
+//afterEach()-->runs after every test,suh as clearing mocks or deleting records the test creted.
+//expect(-->used to verify the result.
+//toBe()-->chekcs primitive equality.
+//toEqual()-->checks deep equality of objects and arrays
+//toBeTruthy()-->checks truthy values.
+//toBeFalsy()-->checks falsy values.
+//toContain()-->arrya or string conain a value 
+//toThrow()-->checks whether a func thorows an error.
+//toHaveLength-->checks length.
+//beforeAll()and afterAll()---->these func execute setup and cleanup operations.
+//beforeAll()--runs before all testin its scope.afterAll()-->runs after all test in its scope.
+// SuperTest-->we need a way to send HTTP req to our Express application during testing.(it is a lib that allows us to test HTTP serves and express APIs)
+//intsall-->npm install --save-dev supertest.
+
+//jest vs SuperTest
+//testing framework/HTTP testing lib
+//executes test cases/sends HTTP req
+//checks expected results/checks API resposes.
+//provides matchers/provides req methods and response assertions.
+
+//Docer image-->paclaged template used to create containers.
+//dockerfile-->used to build a docker image.

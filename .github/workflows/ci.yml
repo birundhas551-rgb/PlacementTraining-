@@ -1,0 +1,57 @@
+name: PulseWorks AI CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    name: Backend Jest Tests
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Demo5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Demo5/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Create test environment
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+        run: |
+          printf 'MONGO_URI=%s\n' "$MONGO_URI" > .env
+          printf 'JWT_SECRET=%s\n' "$JWT_SECRET" >> .env
+
+      - name: Verify test environment
+        run: |
+          node --env-file=.env -e "
+            const uri = process.env.MONGO_URI || '';
+            console.log('MONGO_URI exists:', uri.length > 0);
+            console.log('URI format valid:', uri.startsWith('mongodb+srv://') || uri.startsWith('mongodb://'));
+          "
+
+      - name: Run Jest tests
+        run: npm test -- --runInBand

@@ -3,36 +3,29 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./App.css";
 
-// ==========================================
-// USER MANAGEMENT BACKEND - PORT 5001
-// ==========================================
+// BACKEND API - PORT 5002
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5002";
 
+// USER MANAGEMENT API
 const api = axios.create({
-  baseURL: `${
-    import.meta.env.VITE_API_URL || "http://localhost:5001"
-  }/api`
+  baseURL: `${API_URL}/api`
 });
 
-// AUTOMATIC JWT AUTHORIZATION HEADER
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem("um_token");
+// AUTOMATIC JWT AUTHORIZATION
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("um_token");
 
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
 
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
+  return config;
+});
 
-// ==========================================
-// JWT AUTHENTICATION BACKEND - PORT 5002
-// ==========================================
-
+// AUTHENTICATION API
 const authApi = axios.create({
-  baseURL: "http://localhost:5002/api/auth"
+  baseURL: `${API_URL}/api/auth`
 });
 
 // EMPTY USER FORM
@@ -430,8 +423,9 @@ function App() {
 
     } catch (err) {
       console.error("Save user error:", err);
-      console.error("Backend response:", err.response?.data);
       console.error("Status:", err.response?.status);
+      console.error("Failed URL:", err.config?.url);
+      console.error("Response:", err.response?.data);
 
       setError(
         err.response?.data?.message ||
