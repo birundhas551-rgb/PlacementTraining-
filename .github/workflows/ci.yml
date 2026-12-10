@@ -1,3 +1,4 @@
+
 name: PulseWorks AI CI
 
 on:
@@ -24,19 +25,21 @@ jobs:
         working-directory: backend
 
     steps:
+      # Step 1: Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Step 2: Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-          cache: npm
-          cache-dependency-path: backend/package-lock.json
 
+      # Step 3: Install backend dependencies
       - name: Install dependencies
         run: npm ci
 
+      # Step 4: Create test environment
       - name: Create test environment
         env:
           MONGO_URI: ${{ secrets.MONGO_URI }}
@@ -45,6 +48,7 @@ jobs:
           printf 'MONGO_URI=%s\n' "$MONGO_URI" > .env
           printf 'JWT_SECRET=%s\n' "$JWT_SECRET" >> .env
 
+      # Step 5: Verify test environment
       - name: Verify test environment
         run: |
           node --env-file=.env -e "
@@ -53,5 +57,6 @@ jobs:
             console.log('URI format valid:', uri.startsWith('mongodb+srv://') || uri.startsWith('mongodb://'));
           "
 
+      # Step 6: Run Jest tests
       - name: Run Jest tests
         run: npm test -- --runInBand
