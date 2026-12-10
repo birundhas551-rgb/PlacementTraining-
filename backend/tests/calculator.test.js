@@ -1,4 +1,4 @@
-import { add, subtract, multiply, divide } from "../utils/calculator.js";
+import { add, subtract, multiply, divide, modulus } from "../utils/calculator.js";
 // Group related test cases
 describe("Calculator testing", () => {
     test("should add two numbers", () => {
@@ -13,7 +13,7 @@ describe("Calculator testing", () => {
     test("should divide two numbers", () => {
         expect(divide(20, 10)).toBe(2);
     });
-     test("should modulus two numbers", () => {
-        expect(divide(20, 10)).toBe(2);
-     });    
+    test("should modulus two numbers", () => {
+    expect(modulus(20, 10)).toBe(0);
+});
 });
